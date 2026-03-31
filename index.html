@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>株管理ダッシュボード</title>
+</head>
+<body style="background:black; color:white; font-family:sans-serif; padding:20px;">
+
+  <h1>株管理ダッシュボード</h1>
+
+  <table border="1" style="width:100%; text-align:center;">
+    <tr>
+      <th>銘柄</th>
+      <th>株数</th>
+      <th>取得単価</th>
+      <th>現在価格</th>
+      <th>損益</th>
+    </tr>
+    <tbody id="table"></tbody>
+  </table>
+
+  <script>
+    // 銘柄データ
+    const stocks = [
+      { name: "トヨタ", shares: 10, buy: 3000, current: 3200 },
+      { name: "JT", shares: 20, buy: 2500, current: 2400 }
+    ];
+
+    const table = document.getElementById("table");
+
+    stocks.forEach(stock => {
+      // 損益計算
+      const profit = (stock.current - stock.buy) * stock.shares;
+      const percent = ((stock.current - stock.buy) / stock.buy) * 100;
+
+      const color = profit >= 0 ? "lime" : "red";
+
+      const row = `
+        <tr>
+          <td>${stock.name}</td>
+          <td>${stock.shares}</td>
+          <td>${stock.buy}</td>
+          <td>${stock.current}</td>
+          <td style="color:${color}">
+            ${profit}円 (${percent.toFixed(1)}%)
+          </td>
+        </tr>
+      `;
+
+      table.innerHTML += row;
+    });
+  </script>
+
+</body>
+</html>
